@@ -1,0 +1,39 @@
+﻿[Script Info]
+Title: 范文版式验证
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Talk,Microsoft YaHei,44,&H00FFFFFF,&H00FFFFFF,&H00101010,&H60000000,0,0,0,0,100,100,0,0,1,3,1,2,90,90,53,1
+Style: Note,Microsoft YaHei,34,&H00A8E6FF,&H00A8E6FF,&H00101010,&H60000000,0,0,0,0,100,100,0,0,1,2,1,8,120,120,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:08:30.30,0:08:32.85,Talk,,0,0,0,,那时差不多一半视频还是我自己剪，\N{\fnArial\fs34}You know, I was still editing\Nabout half of the videos,
+Dialogue: 0,0:08:32.85,0:08:34.05,Talk,,0,0,0,,另一半呢，\N{\fnArial\fs34}and for the other half,
+Dialogue: 0,0:08:34.05,0:08:36.00,Talk,,0,0,0,,我常常开车横穿洛杉矶，\N{\fnArial\fs34}I would often drive across Los Angeles
+Dialogue: 0,0:08:36.00,0:08:36.83,Talk,,0,0,0,,大半夜的，\N{\fnArial\fs34}in the middle of the night
+Dialogue: 0,0:08:36.83,0:08:38.85,Talk,,0,0,0,,去剪辑师那儿取硬盘，\N{\fnArial\fs34}to pick up a hard drive from my editor,
+Dialogue: 0,0:08:38.85,0:08:41.34,Talk,,0,0,0,,因为我们发现，最快的传输方式\N{\fnArial\fs34}because this is the fastest\Nmethod of data transfer
+Dialogue: 0,0:08:41.34,0:08:42.17,Talk,,0,0,0,,就是这个。\N{\fnArial\fs34}that we worked out.
+Dialogue: 0,0:08:42.17,0:08:44.85,Talk,,0,0,0,,然后开车回家，上传文件，\N{\fnArial\fs34}And then I would drive\Nback home, upload the file,
+Dialogue: 0,0:08:44.85,0:08:47.34,Talk,,0,0,0,,赶在早上六点前发布视频。\N{\fnArial\fs34}and launch the video by 6:00 AM.
+Dialogue: 0,0:08:47.34,0:08:49.77,Talk,,0,0,0,,那一年我熬的通宵，\N{\fnArial\fs34}I pulled more all-nighters that year
+Dialogue: 0,0:08:49.77,0:08:51.87,Talk,,0,0,0,,比我人生中任何一年都多，\N{\fnArial\fs34}than any other year of my life,
+Dialogue: 0,0:08:51.87,0:08:53.61,Talk,,0,0,0,,包括大学时期。\N{\fnArial\fs34}including university.
+Dialogue: 0,0:08:53.61,0:08:54.87,Talk,,0,0,0,,有很多个晚上，\N{\fnArial\fs34}There were many nights
+Dialogue: 0,0:08:54.87,0:08:57.06,Talk,,0,0,0,,我没有哄孩子睡觉，\N{\fnArial\fs34}where instead of tucking my kids into bed,
+Dialogue: 0,0:08:57.06,0:08:59.10,Talk,,0,0,0,,而是待在楼下办公室里\N{\fnArial\fs34}I was downstairs in the office
+Dialogue: 0,0:08:59.10,0:09:01.47,Talk,,0,0,0,,给这个频道做视频。\N{\fnArial\fs34}making videos for this channel.
+Dialogue: 0,0:09:01.47,0:09:03.87,Talk,,0,0,0,,就在那时，我未婚妻说了一件\N{\fnArial\fs34}So, that is when my fiance\Ntold me something
+Dialogue: 0,0:09:03.87,0:09:04.86,Talk,,0,0,0,,我早就清楚的事：\N{\fnArial\fs34}that I already knew,
+Dialogue: 0,0:09:04.86,0:09:07.80,Talk,,0,0,0,,这样下去撑不住。\N{\fnArial\fs34}which was that this was not sustainable.
+Dialogue: 0,0:09:07.80,0:09:09.96,Talk,,0,0,0,,没错，那时她还是我未婚妻，\N{\fnArial\fs34}And yes, she was still my fiance
+Dialogue: 0,0:09:09.96,0:09:12.48,Talk,,0,0,0,,因为虽然我们七年前就订了婚，\N{\fnArial\fs34}because even though we got\Nengaged seven years previous
+Dialogue: 0,0:09:12.48,0:09:13.95,Talk,,0,0,0,,还有了三个孩子，\N{\fnArial\fs34}and had three kids together,
+Dialogue: 0,0:09:13.95,0:09:16.53,Talk,,0,0,0,,却一直没抽出空办婚礼。\N{\fnArial\fs34}we hadn't found the time\Nto have a wedding.
+Dialogue: 1,0:08:38.85,0:08:47.34,Note,,0,0,0,,译者：“永远不要低估一辆满载磁带、\N在高速上飞驰的旅行车的带宽”——Tanenbaum

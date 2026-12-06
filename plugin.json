@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dsh-bilingual-subtitles",
+  "version": "1.0.0",
+  "description": "Bilingual subtitles (Simplified Chinese over the original language) for concerts, live shows, science explainers and interviews: download from YouTube or Bilibili, Whisper when needed, translation with independent review and QA, soft-sub MKV, and Bilibili publishing with dual CC tracks and supplementary danmaku.",
+  "author": {
+    "name": "dsh-bilingual-subtitles contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "subtitles",
+    "bilingual",
+    "ass",
+    "translation",
+    "concert",
+    "youtube",
+    "bilibili",
+    "whisper",
+    "danmaku"
+  ],
+  "extensions": {
+    "com.deepseek.harness": {
+      "schemaVersion": "1.0.0"
+    }
+  }
+}

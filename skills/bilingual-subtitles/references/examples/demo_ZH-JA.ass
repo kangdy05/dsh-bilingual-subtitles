@@ -1,0 +1,19 @@
+﻿[Script Info]
+Title: Original bilingual subtitle demo
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Song,Microsoft YaHei,44,&H00C8F0FF,&H00FFFFFF,&H00101010,&H60000000,0,0,0,0,100,100,0,0,1,3,1,2,90,90,53,1
+Style: Talk,Microsoft YaHei,44,&H00FFFFFF,&H00FFFFFF,&H00101010,&H60000000,0,0,0,0,100,100,0,0,1,3,1,2,90,90,53,1
+Style: Title,Microsoft YaHei,35,&H0066CCFF,&H0066CCFF,&H00101010,&H60000000,0,0,0,0,100,100,0,0,1,3,1,8,90,90,53,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:02.50,Talk,,0,0,0,,晚上好，听得见吗？\N{\fnNoto Sans CJK JP\fs36}こんばんは、聞こえますか？
+Dialogue: 0,0:00:03.00,0:00:05.75,Song,,0,0,0,,让晚风替我打开窗\N{\fnNoto Sans CJK JP\fs36}夜風に窓を開けてもらおう
+Dialogue: 0,0:00:09.00,0:00:11.50,Song,,0,0,0,,让晚风替我打开窗\N{\fnNoto Sans CJK JP\fs36}夜風に窓を開けてもらおう

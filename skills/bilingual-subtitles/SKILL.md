@@ -67,6 +67,13 @@ Full cross-platform commands are documented in [references/tools.md](references/
 - **Concerts**: Full setlist with timestamps, Chinese & original song titles, cover attributions, locked chorus Hooks (100% consistent across MC intros, title cards, and lyrics), context-specific translations for recurring polysemous words, guest/band names, and confirmed `[观众接唱]` spans.
 - **Science / Interviews**: Locked glossary of technical terms, people/brands, recurring thesis statements, famous quotes, and confirmed ASR typos requiring `orig_fix`.
 
+### Delegation rules (hard limits)
+Never hard-code a model or provider name in this workflow or in any briefing; pick from whatever is available in the current session.
+1. **Reviewer = the strongest model available right now.** It is the last quality gate. **Translators = a cheaper, faster tier**, all on the same model. The role cards default to `model: inherit`, so set the model explicitly on each dispatch. The lead agent does not translate chunks itself.
+2. **Reviewer count**: exactly **1** for ≤ 600 cues; **2** (first half / second half) for > 600 cues. **Never more than 2**, and never several reviewers on the same span for "cross-checking".
+3. **Translator count** = number of chunks, nothing extra. **At most 1** `subtitle-researcher`, which never translates.
+4. **If a model fails** (quota exhausted, rate limit, errors), switch to another available model of the same relative tier (reviewer tier ≥ translator tier) and continue. Do not stall waiting for a specific model.
+
 ### Step 3: Parallel Chunk Translation
 1. Split `work/skeleton.ass` on **complete song or chapter boundaries** (110–190 cues per chunk; **never split one song across two translators**):
    ```bash
@@ -87,7 +94,7 @@ Full cross-platform commands are documented in [references/tools.md](references/
    ```bash
    python "${PLUGIN_ROOT}/scripts/review_fixes.py" view "work/draft.ass" -o "work/view.txt"
    ```
-2. Delegate to fresh `subtitle-reviewer` agent(s) that **did not participate in translation**. For videos over 600 cues, split into two parallel reviewers (first half / second half) to prevent long-context fatigue.
+2. Delegate to fresh `subtitle-reviewer` agent(s) that **did not participate in translation**, following the delegation rules above (1 reviewer, or 2 halves over 600 cues).
 3. Reviewers output only changed lines to `work/fixes.jsonl`; apply them in one shot:
    ```bash
    python "${PLUGIN_ROOT}/scripts/review_fixes.py" apply "work/draft.ass" "work/fixes.jsonl" -o "work/reviewed.ass"

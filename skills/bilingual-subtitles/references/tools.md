@@ -140,11 +140,11 @@ python "${PLUGIN_ROOT}/scripts/bili.py" login            # QR login, once
 python "${PLUGIN_ROOT}/scripts/bili.py" whoami
 python "${PLUGIN_ROOT}/scripts/bili.py" upload "src.mkv" --title "…" --desc-file desc.txt --tags 科普,中英字幕 --tid 201 --cover "src.jpg" --source "<url>" --dry-run
 python "${PLUGIN_ROOT}/scripts/bili.py" upload "p1.mkv" "p2.mkv" --part-titles "上,下" --title "…" --tags … --cover …   # multi-part
-python "${PLUGIN_ROOT}/scripts/bili.py" status BV1xxx     # ready_for_cc: true after review
+python "${PLUGIN_ROOT}/scripts/bili.py" status BV1xxx     # inspect archive state; not a CC gate
 python "${PLUGIN_ROOT}/scripts/bili.py" cc BV1xxx "final.bilingual.ass" --orig-lang en --dry-run
 python "${PLUGIN_ROOT}/scripts/bili.py" cc BV1xxx "final.bilingual.ass" --orig-lang en
 python "${PLUGIN_ROOT}/scripts/bili.py" notes BV1xxx "final.bilingual.ass" --dry-run
 python "${PLUGIN_ROOT}/scripts/bili.py" dm BV1xxx "注：史瓦西半径即事件视界半径" --time 125.0
 ```
 
-`cc` submits the upper line as `zh` and the lower line as `--orig-lang`; `Note`/`Title` lines are merged into the cues they overlap so a single-track player still shows them. Code 79022 means the video is not public yet. Add `--page-index N` (from 0) for a later part of a multi-part video. The credential is read from `--cred <file>` (bilibili-mcp's `bili_credential.json` works unchanged), then `BILI_SESSDATA`/`BILI_JCT`, then `~/.config/dsh-bilingual-subtitles/bili_credential.json`.
+`cc` submits the upper line as `zh` and the lower line as `--orig-lang`; `Note`/`Title` lines are merged into the cues they overlap so a single-track player still shows them. The subtitle endpoint's result is reported per track; `submitted` means accepted for processing, not approved or visible in the player. Archive state alone does not determine submission eligibility. Add `--page-index N` (from 0) for a later part of a multi-part video. The credential is read from `--cred <file>` (bilibili-mcp's `bili_credential.json` works unchanged), then `BILI_SESSDATA`/`BILI_JCT`, then `~/.config/dsh-bilingual-subtitles/bili_credential.json`.

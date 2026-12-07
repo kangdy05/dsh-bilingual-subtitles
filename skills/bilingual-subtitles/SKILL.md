@@ -41,7 +41,7 @@ Passing mechanical checks with 0 errors is necessary, **not** sufficient. Every 
 | Existing bilingual `.ass` (rework) | Back up original, strip old `Title` cards, lock anchors, polish all lines | Reworked `.bilingual.ass` (remux MKV if video is provided) |
 
 - **Default delivery**: Never burn in hard subtitles unless explicitly requested. Deliver UTF-8 reviewed ASS (`<name>.bilingual.ass`) and stream-copied soft-sub MKV (`<name>.bilingual.mkv`) verified for packet interleaving.
-- **Publishing** (after the user confirms): upload the untouched source video to Bilibili with `bili.py upload`, then, once review clears, attach two CC tracks with `bili.py cc` (Chinese upper line as `zh`, original lower line as its language) and optionally post supplementary danmaku. See `/sub-upload`.
+- **Publishing** (after the user confirms): upload the untouched source video to Bilibili with `bili.py upload`, then submit two CC tracks for subtitle review with `bili.py cc` (Chinese upper line as `zh`, original lower line as its language) and optionally post supplementary danmaku. See `/sub-upload`.
 
 ---
 
@@ -122,7 +122,7 @@ Full cross-platform commands are documented in [references/tools.md](references/
 4. **Publishing** (only after the user confirms; it is public):
    ```bash
    python "${PLUGIN_ROOT}/scripts/bili.py" upload "<source video>" --title "…" --desc-file desc.txt --tags 科普,中英字幕 --tid 201 --cover "<thumbnail.jpg>" --source "<original url>"
-   python "${PLUGIN_ROOT}/scripts/bili.py" status <BV>        # wait for ready_for_cc
+   python "${PLUGIN_ROOT}/scripts/bili.py" status <BV>        # inspect archive state; not a CC gate
    python "${PLUGIN_ROOT}/scripts/bili.py" cc <BV> "final.ass" --orig-lang en
    python "${PLUGIN_ROOT}/scripts/bili.py" notes <BV> "final.ass"          # optional: Note lines as top danmaku
    python "${PLUGIN_ROOT}/scripts/bili.py" dm <BV> "注：……" --time 125.0    # optional: one supplementary danmaku

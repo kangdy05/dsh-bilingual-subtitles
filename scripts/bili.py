@@ -16,7 +16,7 @@ Usage:
     python bili.py whoami
     python bili.py upload video.mkv --title "..." --desc-file desc.txt --tags 科普,双语字幕 \
         --tid 201 --cover cover.jpg --source https://www.youtube.com/watch?v=...
-    python bili.py status BV1xxx              # ready_for_cc true once the video passed review
+    python bili.py status BV1xxx              # archive state and part CIDs, not a CC submission check
     python bili.py cc BV1xxx final.bilingual.ass --orig-lang en [--dry-run]
     python bili.py dm BV1xxx "注：……" --time 125.0 [--dry-run]
     python bili.py notes BV1xxx final.bilingual.ass [--dry-run]
@@ -498,7 +498,7 @@ def cmd_upload(args) -> None:
     except Exception as e:  # network/API failures surface to the agent verbatim
         fail(f"upload failed at {last['event']}: {e}")
     out({"success": True, "bvid": res.get("bvid"), "aid": res.get("aid"),
-         "next": "wait for review, then `status` until ready_for_cc is true, then `cc`"})
+         "next": "run `cc <BV> <ASS> --dry-run` to check the tracks, then run it without --dry-run to submit them"})
 
 
 def archive_state(bvid: str, cred: dict) -> dict:
@@ -532,8 +532,7 @@ def cmd_status(args) -> None:
     cred = load_cred(args.cred)
     bvid = check_bvid(args.bvid)
     st = archive_state(bvid, cred)
-    # CC upload returns 79022 until the archive is public.
-    out({"success": True, "bvid": bvid, **st, "ready_for_cc": st["public"]})
+    out({"success": True, "bvid": bvid, **st})
 
 
 # ---------------------------------------------------------------- CC subtitles
@@ -577,10 +576,12 @@ def cmd_cc(args) -> None:
             "submit": "false" if args.draft else "true", "sign": "true" if args.sign else "false",
             "bvid": bvid, "csrf": cred["bili_jct"],
         })
-        results.append({"lan": p["lan"], "cues": p["cues"], "code": res.get("code"), "message": res.get("message")})
+        code = res.get("code")
+        status = ("draft_saved" if args.draft else "submitted") if code == 0 else "api_rejected"
+        results.append({"lan": p["lan"], "cues": p["cues"], "status": status, "code": code,
+                        "message": res.get("message"), "data": res.get("data")})
     ok = all(r["code"] == 0 for r in results)
-    hint = {} if ok else {"hint": "code 79022 means the video is not public yet; wait for review and retry"}
-    out({"success": ok, "bvid": bvid, "cid": cid, "tracks": results, **hint}, 0 if ok else 1)
+    out({"success": ok, "bvid": bvid, "cid": cid, "tracks": results}, 0 if ok else 1)
 
 
 # ---------------------------------------------------------------- danmaku
@@ -703,7 +704,7 @@ def main() -> None:
     s.add_argument("--dry-run", action="store_true")
     s.set_defaults(func=cmd_upload)
 
-    s = sub.add_parser("status", help="review state; ready_for_cc once public")
+    s = sub.add_parser("status", help="inspect archive state and part CIDs")
     s.add_argument("bvid")
     s.set_defaults(func=cmd_status)
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline regression tests for subtitle selection and Bilibili publishing."""
+from argparse import Namespace
 import contextlib
 import io
 import json
@@ -122,6 +123,44 @@ def test_cc_dry_run(ass):
     }
 
 
+def test_status_of_returned_archive():
+    with patch.object(B, "load_cred", return_value=CRED), patch.object(
+        B, "archive_state", return_value={"state": -2, "public": False, "cids": [123]}
+    ), patch.object(B, "out") as out:
+        B.cmd_status(Namespace(cred=None, bvid=BV))
+    assert out.call_args.args[0] == {"success": True, "bvid": BV, "state": -2, "public": False, "cids": [123]}
+
+
+def test_cc_uses_platform_receipt_for_returned_archive(ass):
+    def request(url, cred=None, data=None, referer=None):
+        if url == B.LAN_URL:
+            return [{"lan": "zh"}, {"lan": "en"}]
+        if url == f"{B.PAGELIST_URL}?bvid={BV}":
+            return {"code": -404}
+        if url == B.ARCHIVE_VIEW_URL + f"?bvid={BV}":
+            return {"code": 0, "data": {"archive": {"state": -2}, "videos": [{"cid": 123}]}}
+        assert url == B.SUBTITLE_SUBMIT_URL
+        assert data["oid"] == 123 and data["submit"] == "true"
+        if data["lan"] == "zh":
+            return {"code": 0, "data": {"subtitle_id": 456}}
+        assert data["lan"] == "en"
+        return {"code": 79022, "message": "test API error"}
+
+    args = Namespace(bvid=BV, ass=ass, zh_only=False, orig_lang="en", dry_run=False, cred=None,
+                     page_index=0, draft=False, sign=False)
+    with patch.object(B, "load_cred", return_value=CRED), patch.object(
+        B, "http_json", side_effect=request
+    ), patch.object(B, "out") as out:
+        B.cmd_cc(args)
+    result, exit_code = out.call_args.args
+    assert exit_code == 1 and result["success"] is False
+    assert result["tracks"] == [
+        {"lan": "zh", "cues": 2, "status": "submitted", "code": 0, "message": None, "data": {"subtitle_id": 456}},
+        {"lan": "en", "cues": 2, "status": "api_rejected", "code": 79022, "message": "test API error", "data": None},
+    ]
+    assert "hint" not in result
+
+
 def test_notes_dry_run(ass):
     assert dry_run("notes", ass) == {"success": True, "dry_run": True, "bvid": BV, "notes": NOTES}
 
@@ -167,8 +206,9 @@ def test_subtitle_to_srt():
 if __name__ == "__main__":
     standalone = (test_pick_manual_original, test_pick_auto_original, test_pick_ignores_live_chat,
                   test_pick_preference, test_pick_none, test_dm_text, test_bvid, test_load_cred_env,
-                  test_parse_pages, test_pick_streams, test_subtitle_to_srt)
-    with_ass = (test_track_body, test_ass_notes, test_load_cred_file, test_cc_dry_run, test_notes_dry_run)
+                  test_parse_pages, test_pick_streams, test_subtitle_to_srt, test_status_of_returned_archive)
+    with_ass = (test_track_body, test_ass_notes, test_load_cred_file, test_cc_dry_run,
+                test_cc_uses_platform_receipt_for_returned_archive, test_notes_dry_run)
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
         ass = Path(tmp) / "synthetic.bilingual.ass"
